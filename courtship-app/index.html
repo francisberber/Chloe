@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Chloe 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Audio Element for Local MP3 -->
+  <audio id="bg-audio" loop preload="metadata"></audio>
+
+  <!-- Top Utility Bar -->
+  <header class="top-bar">
+    <div class="progress-dots" id="progress-dots" aria-label="Story progress">
+      <button class="dot is-active" data-step="0" aria-label="Envelope" disabled></button>
+      <button class="dot" data-step="1" aria-label="Our Memories" disabled></button>
+      <button class="dot" data-step="2" aria-label="Jar of Promises" disabled></button>
+      <button class="dot" data-step="3" aria-label="Bunny's Little Cafe" disabled></button>
+      <button class="dot" data-step="4" aria-label="Cook Dinner Together" disabled></button>
+      <button class="dot" data-step="5" aria-label="Catch My Hearts" disabled></button>
+      <button class="dot" data-step="6" aria-label="Midnight Haunt" disabled></button>
+      <button class="dot" data-step="7" aria-label="A Letter For Chloe" disabled></button>
+      <button class="dot" data-step="8" aria-label="The Big Question" disabled></button>
+      <button class="dot" data-step="9" aria-label="Celebration" disabled></button>
+    </div>
+
+    <div class="top-controls">
+      <!-- Floating Vinyl Music Mini-Player -->
+      <button
+        type="button"
+        id="music-pill"
+        class="music-pill"
+        aria-label="Play or pause background music"
+        aria-pressed="false"
+      >
+        <span class="vinyl-disc" aria-hidden="true">
+          <span class="vinyl-center"></span>
+        </span>
+        <span class="music-meta">
+          <span class="music-title" id="music-pill-title">Romantic Music Box</span>
+          <span class="music-status" id="music-pill-status">Tap to play</span>
+        </span>
+      </button>
+
+      <!-- Compact Top-Bar Spotify Dock Toggle -->
+      <button
+        type="button"
+        id="spotify-top-btn"
+        class="spotify-top-btn"
+        aria-label="Open or minimize our song on Spotify"
+        aria-expanded="false"
+        hidden
+      >
+        <span class="spotify-top-icon" aria-hidden="true">♫</span>
+        <span class="spotify-top-label">Spotify</span>
+      </button>
+
+      <!-- Chime Sound Effects Toggle -->
+      <button
+        type="button"
+        id="sound-toggle"
+        class="sound-btn"
+        aria-label="Toggle gentle sound effects"
+        aria-pressed="true"
+        title="Toggle gentle chime sounds"
+      >
+        <span class="sound-icon" aria-hidden="true">♪</span>
+        <span class="sound-label">SFX</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- SCENE 0: THE SEALED ENVELOPE -->
+    <section class="scene is-active" id="scene-envelope" data-scene="0" aria-labelledby="envelope-title">
+      <div class="scene-inner envelope-scene">
+        <p class="eyebrow" id="envelope-eyebrow">A little letter for you</p>
+        <h1 class="display-title" id="envelope-title">For Chloe</h1>
+        <p class="subtitle" id="envelope-subtitle">
+          Every hangout we've had has been my favorite part of the week. I made something small and sweet, just for you.
+        </p>
+
+        <div class="envelope-stage">
+          <button
+            type="button"
+            class="envelope-wrapper"
+            id="open-envelope-btn"
+            aria-label="Open the love letter envelope"
+          >
+            <div class="envelope" id="envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter">
+                <div class="letter-mini-heart">♥</div>
+                <div class="letter-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <p class="letter-script">Open me...</p>
+              </div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 40 40" class="seal-heart">
+                  <path d="M20 33.5C20 33.5 6 24.4 6 14.5C6 9.8 9.6 6.5 13.8 6.5C16.5 6.5 18.8 8 20 10.2C21.2 8 23.5 6.5 26.2 6.5C30.4 6.5 34 9.8 34 14.5C34 24.4 20 33.5 20 33.5Z" />
+                </svg>
+              </div>
+            </div>
+            <div class="sparkles" aria-hidden="true">
+              <span class="sparkle s1">✦</span>
+              <span class="sparkle s2">✧</span>
+              <span class="sparkle s3">✦</span>
+              <span class="sparkle s4">♥</span>
+            </div>
+          </button>
+        </div>
+
+        <p class="tap-hint" id="envelope-cta">Tap the heart seal to open</p>
+        <p class="audio-hint" id="envelope-audio-hint">🎵 Turn up your volume a little for our music</p>
+        <button type="button" class="envelope-spotify-btn" id="envelope-spotify-btn" hidden>
+          🎵 Play Our Song (Spotify)
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 1: FLIPPING HANGOUT POLAROIDS -->
+    <section class="scene" id="scene-polaroids" data-scene="1" aria-labelledby="polaroids-heading" hidden>
+      <div class="scene-inner">
+        <p class="eyebrow">Chapter 01 • Our Memories</p>
+        <h2 class="section-title" id="polaroids-heading">Little moments I keep replaying</h2>
+        <p class="subtitle" id="polaroids-subheading">
+          Tap each Polaroid to flip it over and read what was on my mind.
+        </p>
+
+        <!-- Auto-shown when there are > 4 Polaroids -->
+        <div class="polaroid-toolbar" id="polaroid-toolbar" hidden>
+          <span class="polaroid-count-badge" id="polaroid-total-badge">4 memories</span>
+          <div class="polaroid-view-toggle" role="group" aria-label="Polaroid layout view">
+            <button
+              type="button"
+              class="view-toggle-btn"
+              id="polaroid-view-swipe"
+              aria-pressed="false"
+            >
+              ↔ Swipe
+            </button>
+            <button
+              type="button"
+              class="view-toggle-btn is-active"
+              id="polaroid-view-grid"
+              aria-pressed="true"
+            >
+              ▦ Grid
+            </button>
+          </div>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <!-- Subtle carousel arrows when Swipe view is active -->
+        <div class="polaroid-carousel-nav" id="polaroid-carousel-nav" hidden>
+          <button
+            type="button"
+            class="carousel-nav-btn"
+            id="polaroid-carousel-prev"
+            aria-label="Scroll to previous Polaroid"
+          >
+            ‹ Prev
+          </button>
+          <span class="carousel-swipe-hint">Swipe cards or tap arrows</span>
+          <button
+            type="button"
+            class="carousel-nav-btn"
+            id="polaroid-carousel-next"
+            aria-label="Scroll to next Polaroid"
+          >
+            Next ›
+          </button>
+        </div>
+
+        <!-- Optional "More little moments" Mini-Polaroid Filmstrip (hidden when empty) -->
+        <div class="extra-photos-section" id="extra-photos-section" hidden>
+          <div class="extra-photos-header">
+            <div class="extra-photos-titles">
+              <h3 class="extra-photos-heading" id="extra-photos-heading">More little moments</h3>
+              <p class="extra-photos-sub" id="extra-photos-subheading">Tap any snapshot to zoom in closer</p>
+            </div>
+            <span class="extra-photos-count" id="extra-photos-count"></span>
+          </div>
+          <div class="extra-filmstrip" id="extra-photos-strip" role="list">
+            <!-- Populated dynamically from config.js extraPhotos -->
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <span class="read-counter" id="polaroids-counter">0 of 4 flipped</span>
+          <button type="button" class="btn btn-primary" id="to-promises-btn">
+            <span>Next little surprise</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: JAR OF PROMISES -->
+    <section class="scene" id="scene-promises" data-scene="2" aria-labelledby="promises-heading" hidden>
+      <div class="scene-inner">
+        <p class="eyebrow">Chapter 02 • My Intentions</p>
+        <h2 class="section-title" id="promises-heading">My little jar of promises</h2>
+        <p class="subtitle" id="promises-subheading">
+          Tap the jar to pull out 6 promises I want to keep as I court you, Chloe.
+        </p>
+
+        <div class="jar-layout">
+          <div class="jar-panel">
+            <button
+              type="button"
+              class="jar-button"
+              id="promise-jar-btn"
+              aria-label="Tap to draw a promise from the jar"
+            >
+              <svg class="jar-svg" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="56" y="18" width="108" height="22" rx="10" fill="#F2B8C6" stroke="#C96B84" stroke-width="3" />
+                <rect x="64" y="38" width="92" height="12" rx="5" fill="#FCE2E8" stroke="#C96B84" stroke-width="2.5" />
+                <path d="M110 46 C94 34, 78 44, 92 56 C100 62, 108 54, 110 50 Z" fill="#E86A8C" />
+                <path d="M110 46 C126 34, 142 44, 128 56 C120 62, 112 54, 110 50 Z" fill="#E86A8C" />
+                <circle cx="110" cy="48" r="6" fill="#D45075" />
+                <path
+                  d="M66 52 H154 C168 52 178 68 182 88 L186 206 C186 226 170 242 150 242 H70 C50 242 34 226 34 206 L38 88 C42 68 52 52 66 52 Z"
+                  fill="rgba(255, 255, 255, 0.72)"
+                  stroke="#D98B9E"
+                  stroke-width="3"
+                />
+                <path d="M54 92 C52 130 52 168 54 204" stroke="white" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+                <g class="jar-notes" id="jar-notes-group">
+                  <g class="jar-heart jh-1" transform="translate(65, 165) rotate(-14)">
+                    <rect width="38" height="28" rx="8" fill="#FFD6E0" stroke="#E86A8C" stroke-width="2" />
+                    <path d="M19 20 C19 20 12 15 12 11 C12 9 14 7.5 16 7.5 C17.3 7.5 18.4 8.3 19 9.3 C19.6 8.3 20.7 7.5 22 7.5 C24 7.5 26 9 26 11 C26 15 19 20 19 20Z" fill="#E86A8C" />
+                  </g>
+                  <g class="jar-heart jh-2" transform="translate(115, 175) rotate(12)">
+                    <rect width="38" height="28" rx="8" fill="#FFE6C7" stroke="#DF9658" stroke-width="2" />
+                    <path d="M19 20 C19 20 12 15 12 11 C12 9 14 7.5 16 7.5 C17.3 7.5 18.4 8.3 19 9.3 C19.6 8.3 20.7 7.5 22 7.5 C24 7.5 26 9 26 11 C26 15 19 20 19 20Z" fill="#E6866B" />
+                  </g>
+                  <g class="jar-heart jh-3" transform="translate(88, 125) rotate(6)">
+                    <rect width="38" height="28" rx="8" fill="#F9D8F0" stroke="#C973B6" stroke-width="2" />
+                    <path d="M19 20 C19 20 12 15 12 11 C12 9 14 7.5 16 7.5 C17.3 7.5 18.4 8.3 19 9.3 C19.6 8.3 20.7 7.5 22 7.5 C24 7.5 26 9 26 11 C26 15 19 20 19 20Z" fill="#C973B6" />
+                  </g>
+                  <g class="jar-heart jh-4" transform="translate(118, 95) rotate(-9)">
+                    <rect width="36" height="26" rx="8" fill="#FFE1E8" stroke="#E86A8C" stroke-width="2" />
+                    <path d="M18 19 C18 19 11 14 11 10.5 C11 8.5 13 7 15 7 C16.3 7 17.4 7.8 18 8.8 C18.6 7.8 19.7 7 21 7 C23 7 25 8.5 25 10.5 C25 14 18 19 18 19Z" fill="#E86A8C" />
+                  </g>
+                  <g class="jar-heart jh-5" transform="translate(56, 102) rotate(-11)">
+                    <rect width="36" height="26" rx="8" fill="#FDE8D7" stroke="#DF9658" stroke-width="2" />
+                    <path d="M18 19 C18 19 11 14 11 10.5 C11 8.5 13 7 15 7 C16.3 7 17.4 7.8 18 8.8 C18.6 7.8 19.7 7 21 7 C23 7 25 8.5 25 10.5 C25 14 18 19 18 19Z" fill="#E6866B" />
+                  </g>
+                  <g class="jar-heart jh-6" transform="translate(88, 72) rotate(8)">
+                    <rect width="36" height="26" rx="8" fill="#F3E2FA" stroke="#B97AC9" stroke-width="2" />
+                    <path d="M18 19 C18 19 11 14 11 10.5 C11 8.5 13 7 15 7 C16.3 7 17.4 7.8 18 8.8 C18.6 7.8 19.7 7 21 7 C23 7 25 8.5 25 10.5 C25 14 18 19 18 19Z" fill="#B97AC9" />
+                  </g>
+                </g>
+                <rect x="64" y="148" width="92" height="44" rx="10" fill="#FFF9F5" stroke="#E3B396" stroke-width="2" />
+                <text x="110" y="168" text-anchor="middle" fill="#6E354B" font-family="Caveat, cursive" font-size="18" font-weight="700">
+                  Promises
+                </text>
+                <text x="110" y="184" text-anchor="middle" fill="#B5657C" font-family="Quicksand, sans-serif" font-size="11" font-weight="600">
+                  tap me!
+                </text>
+              </svg>
+            </button>
+            <div class="meter-wrap">
+              <div class="meter-bar">
+                <div class="meter-fill" id="promise-meter-fill"></div>
+              </div>
+              <span class="read-counter" id="promise-counter">0 of 6 promises drawn</span>
+            </div>
+          </div>
+
+          <div class="promises-list" id="promises-list" aria-live="polite">
+            <div class="promise-placeholder" id="promise-placeholder">
+              <span class="placeholder-icon">✨</span>
+              <p>Tap the jar to see what's inside...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-polaroids-btn">← Back</button>
+          <button type="button" class="btn btn-primary" id="to-cafe-btn" disabled>
+            <span>Play a little cafe shift!</span>
+            <span class="btn-arrow" aria-hidden="true">☕</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: BONUS MINI-GAME • BUNNY'S LITTLE CAFE -->
+    <section class="scene" id="scene-cafe" data-scene="3" aria-labelledby="cafe-heading" hidden>
+      <div class="scene-inner cafe-scene">
+        <p class="eyebrow" id="cafe-eyebrow">Mini-Game 01 • Bunny's Cafe</p>
+        <h2 class="section-title" id="cafe-heading">Chef Chloe's Shift at Bunny's Cafe</h2>
+        <p class="subtitle cafe-sub" id="cafe-subheading">
+          Your favorite VIP customer (Damiann!) just walked in. Tap the matching menu items onto the tray and serve 5 cozy orders, no rush!
+        </p>
+
+        <!-- Cozy Cafe Window & Counter -->
+        <div class="cafe-board" id="cafe-board">
+          <!-- Striped Pastel Awning -->
+          <div class="cafe-awning" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Status Bar: Order Progress & Heart Tips -->
+          <div class="cafe-hud">
+            <span class="cafe-badge" id="cafe-order-badge">Order 1 / 5</span>
+            <div class="cafe-stars" id="cafe-stars" aria-label="Orders served">
+              <span class="star">♡</span>
+              <span class="star">♡</span>
+              <span class="star">♡</span>
+              <span class="star">♡</span>
+              <span class="star">♡</span>
+            </div>
+          </div>
+
+          <!-- VIP Customer Stage -->
+          <div class="cafe-customer-area">
+            <div class="cafe-bunny" id="cafe-bunny" data-state="waiting" aria-hidden="true">
+              <svg viewBox="0 0 150 135" class="cafe-bunny-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ears -->
+                <ellipse cx="52" cy="34" rx="11" ry="26" transform="rotate(-10 52 34)" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.8" />
+                <ellipse cx="52" cy="36" rx="5.5" ry="17" transform="rotate(-10 52 36)" fill="#F9C5D1" />
+                <ellipse cx="98" cy="34" rx="11" ry="26" transform="rotate(10 98 34)" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.8" />
+                <ellipse cx="98" cy="36" rx="5.5" ry="17" transform="rotate(10 98 36)" fill="#F9C5D1" />
+                <!-- Shoulders & cute bowtie -->
+                <ellipse cx="75" cy="118" rx="34" ry="22" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.8" />
+                <path d="M75 107 L64 101 L64 113 Z" fill="#E86A8C" />
+                <path d="M75 107 L86 101 L86 113 Z" fill="#E86A8C" />
+                <circle cx="75" cy="107" r="3.5" fill="#D14C72" />
+                <!-- Head -->
+                <ellipse cx="75" cy="74" rx="38" ry="32" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.8" />
+                <ellipse cx="48" cy="81" rx="7.5" ry="4.5" fill="#F8A8BC" opacity="0.72" />
+                <ellipse cx="102" cy="81" rx="7.5" ry="4.5" fill="#F8A8BC" opacity="0.72" />
+                <!-- Waiting face -->
+                <g class="cb-face cb-waiting">
+                  <circle cx="60" cy="71" r="4.5" fill="#4A2535" />
+                  <circle cx="61.5" cy="69.5" r="1.6" fill="white" />
+                  <circle cx="90" cy="71" r="4.5" fill="#4A2535" />
+                  <circle cx="91.5" cy="69.5" r="1.6" fill="white" />
+                  <path d="M70 80 Q75 85 80 80" stroke="#4A2535" stroke-width="2.3" stroke-linecap="round" fill="none" />
+                </g>
+                <!-- Happy face -->
+                <g class="cb-face cb-happy">
+                  <path d="M55 73 Q60 65 65 73" stroke="#4A2535" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                  <path d="M85 73 Q90 65 95 73" stroke="#4A2535" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                  <path d="M68 79 Q75 89 82 79" stroke="#E86A8C" stroke-width="2.6" stroke-linecap="round" fill="#FFD1DC" />
+                </g>
+                <!-- Oops face -->
+                <g class="cb-face cb-oops">
+                  <circle cx="60" cy="71" r="4.5" fill="#4A2535" />
+                  <circle cx="90" cy="71" r="4.5" fill="#4A2535" />
+                  <ellipse cx="75" cy="82" rx="4" ry="3.2" fill="#E87C99" />
+                </g>
+                <ellipse cx="75" cy="76" rx="2.6" ry="1.8" fill="#E87C99" />
+              </svg>
+              <div class="cafe-hearts-pop" id="cafe-hearts-pop" aria-hidden="true">♥ ✨ ♥</div>
+            </div>
+
+            <!-- Order Speech Bubble -->
+            <div class="order-bubble" id="order-bubble" aria-live="polite">
+              <p class="order-prompt" id="order-prompt">Hi Chef! Can I get...</p>
+              <div class="order-ticket-items" id="order-ticket-items">
+                <!-- Target items rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Serving Tray -->
+          <div class="tray-zone">
+            <div class="tray-header">
+              <span class="tray-label">🍽️ Serving Tray <small>(tap an item to remove)</small></span>
+              <button type="button" class="tray-clear-btn" id="tray-clear-btn">Clear</button>
+            </div>
+            <div class="tray-slots" id="tray-slots" aria-live="polite">
+              <span class="tray-empty">Tap items from the counter below...</span>
+            </div>
+          </div>
+
+          <!-- Menu Counter Buttons -->
+          <div class="cafe-menu-grid" id="cafe-menu-grid">
+            <!-- Populated from config.js -->
+          </div>
+
+          <!-- Secret Menu Unlock Button (appears on final order) -->
+          <button type="button" class="secret-menu-btn" id="secret-menu-btn" hidden>
+            <span class="secret-glow" aria-hidden="true">✨ SECRET MENU UNLOCKED ✨</span>
+            <span class="secret-item-row">
+              <span class="menu-emoji" id="secret-item-emoji">🌷</span>
+              <span class="menu-name" id="secret-item-name">Tulip &amp; Letter</span>
+            </span>
+          </button>
+
+          <!-- Serve CTA & Feedback -->
+          <div class="cafe-serve-bar">
+            <p class="cafe-feedback" id="cafe-feedback" aria-live="polite"></p>
+            <button type="button" class="btn btn-primary cafe-serve-btn" id="cafe-serve-btn" disabled>
+              <span>🔔 Ding! Serve Order</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-promises-btn">← Back</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="skip-cafe-btn">
+            Skip to cooking game →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: MINI-GAME 02 • COZY KITCHEN COOKING GAME -->
+    <section class="scene" id="scene-cooking" data-scene="4" aria-labelledby="cooking-heading" hidden>
+      <div class="scene-inner cooking-scene">
+        <p class="eyebrow" id="cooking-eyebrow">Mini-Game 02 • Cozy Kitchen</p>
+        <h2 class="section-title" id="cooking-heading">Cook Dinner Together</h2>
+        <p class="subtitle cooking-sub" id="cooking-subheading">
+          Leaf Residences date night! Help Chef Chloe cook our cozy comfort pasta in 3 easy steps.
+        </p>
+
+        <div class="kitchen-board" id="kitchen-board" data-phase="ingredients">
+          <div class="kitchen-hud">
+            <span class="cafe-badge" id="cooking-step-badge">Step 1 / 3 • Add Ingredients</span>
+            <div class="cooking-step-pills" id="cooking-step-pills" aria-label="Cooking steps">
+              <span class="step-pill is-active" data-cooking-step="1">1</span>
+              <span class="step-pill" data-cooking-step="2">2</span>
+              <span class="step-pill" data-cooking-step="3">3</span>
+            </div>
+          </div>
+
+          <!-- Cute Bubbling Pastel Pot Stage -->
+          <div class="kitchen-pot-stage" id="kitchen-pot-stage">
+            <div class="pot-steam" aria-hidden="true">
+              <span class="steam-puff sp-1">☁</span>
+              <span class="steam-puff sp-2">♥</span>
+              <span class="steam-puff sp-3">☁</span>
+            </div>
+            <div class="cooking-drop-pop" id="cooking-drop-pop" aria-hidden="true"></div>
+            <div class="cooking-hearts-pop" id="cooking-hearts-pop" aria-hidden="true">♥ ✨ ♥</div>
+
+            <svg class="pot-svg" viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Stove Burner Glow -->
+              <ellipse cx="120" cy="147" rx="84" ry="11" fill="#F8D2DC" />
+              <rect x="64" y="139" width="112" height="9" rx="4.5" fill="#F4A8BD" />
+              <!-- Wooden Spoon (swirls on stir!) -->
+              <g class="cooking-spoon" id="cooking-spoon">
+                <rect x="136" y="14" width="11" height="72" rx="5.5" transform="rotate(20 136 14)" fill="#E2A978" stroke="#A66A3E" stroke-width="2.4" />
+                <ellipse cx="122" cy="68" rx="11" ry="15" transform="rotate(20 122 68)" fill="#EAB88C" stroke="#A66A3E" stroke-width="2.4" />
+              </g>
+              <!-- Pot Handles -->
+              <path d="M44 74 C26 74 26 98 44 98" stroke="#D16C8A" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M196 74 C214 74 214 98 196 98" stroke="#D16C8A" stroke-width="5.5" stroke-linecap="round" />
+              <!-- Pot Body -->
+              <path
+                d="M46 66 H194 V116 C194 132 180 142 162 142 H78 C60 142 46 132 46 116 V66 Z"
+                fill="#FFE1EA"
+                stroke="#D16C8A"
+                stroke-width="3"
+              />
+              <!-- Creamy Rim & Bubbling Broth -->
+              <ellipse cx="120" cy="66" rx="74" ry="13" fill="#FFF4E6" stroke="#D16C8A" stroke-width="3" />
+              <ellipse cx="120" cy="67" rx="64" ry="8.5" fill="#FFE8C7" />
+              <circle class="pot-bubble pb-1" cx="92" cy="66" r="4" fill="#FFFDF9" />
+              <circle class="pot-bubble pb-2" cx="122" cy="64" r="5" fill="#FFFDF9" />
+              <circle class="pot-bubble pb-3" cx="148" cy="67" r="3.5" fill="#FFFDF9" />
+              <!-- Cute Kawaii Pot Face -->
+              <circle cx="101" cy="103" r="4" fill="#5A2D3E" />
+              <circle cx="102.4" cy="101.6" r="1.4" fill="#FFFFFF" />
+              <circle cx="139" cy="103" r="4" fill="#5A2D3E" />
+              <circle cx="140.4" cy="101.6" r="1.4" fill="#FFFFFF" />
+              <ellipse cx="89" cy="109" rx="6" ry="3.5" fill="#F79CB5" opacity="0.7" />
+              <ellipse cx="151" cy="109" rx="6" ry="3.5" fill="#F79CB5" opacity="0.7" />
+              <path d="M113 108 Q120 115 127 108" stroke="#5A2D3E" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+
+            <div class="pot-added-chips" id="pot-added-chips" aria-live="polite"></div>
+          </div>
+
+          <p class="cooking-status" id="cooking-status" aria-live="polite">
+            Tap all 4 ingredients below to toss them into the pot!
+          </p>
+
+          <!-- Step 1: Toss 4 Ingredients -->
+          <div class="cooking-panel" id="cooking-step-1">
+            <div class="cooking-ingredients-grid" id="cooking-ingredients-grid">
+              <!-- Populated from config.js -->
+            </div>
+          </div>
+
+          <!-- Step 2: Stir & Simmer With Love -->
+          <div class="cooking-panel" id="cooking-step-2" hidden>
+            <div class="simmer-meter-wrap">
+              <div class="meter-bar">
+                <div class="meter-fill" id="cooking-stir-fill"></div>
+              </div>
+              <span class="read-counter" id="cooking-stir-counter">0 / 6 stirs</span>
+            </div>
+            <button type="button" class="btn btn-primary stir-pot-btn" id="cooking-stir-btn">
+              <span>🥄 Stir the Pot!</span>
+            </button>
+          </div>
+
+          <!-- Step 3: Pick Final Garnish -->
+          <div class="cooking-panel" id="cooking-step-3" hidden>
+            <p class="garnish-prompt">Pick a cute finishing touch to plate dinner:</p>
+            <div class="garnish-grid" id="cooking-garnish-grid">
+              <!-- Populated from config.js -->
+            </div>
+          </div>
+
+          <!-- Plated Dish Celebration -->
+          <div class="cooking-result" id="cooking-result" hidden>
+            <div class="plated-dish-card">
+              <div class="plated-dish-visual" aria-hidden="true">
+                <span class="dish-main-emoji" id="cooking-dish-icon">🍝</span>
+                <span class="dish-garnish-emoji" id="cooking-dish-garnish">🧀</span>
+              </div>
+              <span class="plated-badge" id="cooking-result-badge">5-Star Comfort Meal by Chef Chloe!</span>
+              <p class="plated-dish-title" id="cooking-dish-title">Leaf Residences Comfort Pasta</p>
+              <p class="plated-note" id="cooking-result-note">
+                Even from miles away, I would happily eat your cooking every single night.
+              </p>
+              <button type="button" class="btn btn-primary" id="to-catch-btn">
+                <span>Next mini-game ♥</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-cafe-from-cooking-btn">← Back</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="skip-cooking-btn">
+            Skip to next game →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: MINI-GAME 03 • CATCH MY HEARTS ACROSS THE MILES -->
+    <section class="scene" id="scene-catch" data-scene="5" aria-labelledby="catch-heading" hidden>
+      <div class="scene-inner catch-scene">
+        <p class="eyebrow" id="catch-eyebrow">Mini-Game 03 • Across the Miles</p>
+        <h2 class="section-title" id="catch-heading">Catch My Hearts</h2>
+        <p class="subtitle catch-sub" id="catch-subheading">
+          Damiann is sending hearts, tulips, and love notes across the miles. Move the bunny basket to catch 10!
+        </p>
+
+        <div class="catch-board" id="catch-board">
+          <div class="catch-hud">
+            <span class="cafe-badge" id="catch-counter">0 / 10 caught</span>
+            <div class="catch-meter-wrap">
+              <div class="meter-bar">
+                <div class="meter-fill" id="catch-meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="catch-stage" id="catch-stage">
+            <canvas
+              id="catch-canvas"
+              class="catch-canvas"
+              width="540"
+              height="330"
+              aria-label="Catch falling hearts, tulips, and love notes in the bunny basket"
+            ></canvas>
+
+            <!-- Ready Overlay -->
+            <div class="catch-overlay" id="catch-start-overlay">
+              <div class="catch-overlay-card">
+                <span class="catch-overlay-emoji" aria-hidden="true">🐰🧺💌</span>
+                <p class="catch-overlay-title">Ready to catch Damiann's hearts?</p>
+                <p class="catch-overlay-hint">Drag on the sky, use the buttons below, or press arrow keys. No lives lost, just cozy fun!</p>
+                <button type="button" class="btn btn-primary" id="catch-start-btn">
+                  <span>Start Catching ♥</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Victory Overlay -->
+            <div class="catch-overlay" id="catch-win-overlay" hidden>
+              <div class="catch-overlay-card is-win">
+                <span class="catch-overlay-emoji" aria-hidden="true">💐 ♥ ✨</span>
+                <p class="catch-overlay-title" id="catch-win-title">All 10 hearts caught!</p>
+                <p class="catch-overlay-hint" id="catch-win-message">
+                  Every single one is yours, Chloe. Ready for one spooky horror co-op night with me?
+                </p>
+                <button type="button" class="btn btn-primary" id="to-horror-btn">
+                  <span>Next: Horror co-op 🔦</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="catch-controls" aria-label="Move bunny basket controls">
+            <button type="button" class="catch-move-btn" id="catch-left-btn" aria-label="Move bunny basket left">
+              ◀ Left
+            </button>
+            <span class="catch-drag-tip">Drag sky or hold buttons</span>
+            <button type="button" class="catch-move-btn" id="catch-right-btn" aria-label="Move bunny basket right">
+              Right ▶
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-cooking-btn">← Back</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="skip-catch-btn">
+            Skip to horror game →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: MINI-GAME 04 • MIDNIGHT HAUNT FLASHLIGHT HORROR GAME -->
+    <section class="scene" id="scene-horror" data-scene="6" aria-labelledby="horror-heading" hidden>
+      <div class="scene-inner horror-scene">
+        <p class="eyebrow" id="horror-eyebrow">Mini-Game 04 • Co-Op Horror Night</p>
+        <h2 class="section-title" id="horror-heading">Midnight Haunt</h2>
+        <p class="subtitle horror-sub" id="horror-subheading">
+          Sweep your flashlight through the haunted hallway to find 5 hidden keepsakes and banish any peekaboo spooks. Stay close to Player 1!
+        </p>
+
+        <div class="horror-board" id="horror-board">
+          <div class="horror-hud">
+            <span class="horror-badge" id="horror-found-badge">Found: 0 / 5</span>
+            <span class="horror-badge is-spook" id="horror-spooks-badge">Spooks Banished: 0</span>
+          </div>
+
+          <!-- Damiann's Co-Op Walkie-Talkie Bar -->
+          <div class="horror-walkie" aria-live="polite">
+            <span class="walkie-led" aria-hidden="true"></span>
+            <span class="walkie-label">📻 Damiann:</span>
+            <span class="walkie-text" id="horror-walkie-text">
+              Radio check! Ready to explore the hallway together, Player 2?
+            </span>
+          </div>
+
+          <div class="horror-stage" id="horror-stage">
+            <canvas
+              id="horror-canvas"
+              class="horror-canvas"
+              width="540"
+              height="340"
+              aria-label="Midnight Haunt flashlight search game"
+            ></canvas>
+
+            <!-- Start Overlay -->
+            <div class="horror-overlay" id="horror-start-overlay">
+              <div class="horror-overlay-card">
+                <span class="horror-overlay-emoji" aria-hidden="true">🔦👻🔑</span>
+                <p class="horror-overlay-title">Ready for Horror Co-Op?</p>
+                <p class="horror-overlay-hint">
+                  Drag your finger (or move your mouse) to aim the flashlight. Hold on glowing keepsakes or tap to collect all 5, and flash any peeking ghosts!
+                </p>
+                <button type="button" class="btn btn-primary" id="horror-start-btn">
+                  <span>Turn On Flashlight 🔦</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Victory Overlay -->
+            <div class="horror-overlay" id="horror-win-overlay" hidden>
+              <div class="horror-overlay-card is-win">
+                <span class="horror-overlay-emoji" aria-hidden="true">🌅 ♥ 🔦</span>
+                <p class="horror-overlay-title" id="horror-win-title">Hallway Cleared Together!</p>
+                <p class="horror-overlay-hint" id="horror-win-message">
+                  Even in the scariest horror games, I will never leave you behind, Chloe. Always your Player 2.
+                </p>
+                <button type="button" class="btn btn-primary" id="to-letter-btn">
+                  <span>Read Damiann's letter 💌</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Keepsakes Checklist -->
+          <div class="horror-checklist" id="horror-checklist" aria-label="Hidden keepsakes progress">
+            <!-- Populated from config.js -->
+          </div>
+        </div>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-catch-from-horror-btn">← Back</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="skip-horror-btn">
+            Too spooky? Skip to letter →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: A LITTLE LETTER FROM DAMIANN -->
+    <section class="scene" id="scene-letter" data-scene="7" aria-labelledby="letter-heading" hidden>
+      <div class="scene-inner letter-scene">
+        <p class="eyebrow" id="letter-eyebrow">Chapter 07 • From My Heart</p>
+        <h2 class="section-title" id="letter-heading">A Little Letter From Damiann</h2>
+
+        <article class="stationery-card" aria-label="A personal letter from Damiann to Chloe">
+          <div class="stationery-crest" aria-hidden="true">
+            <span>🌷</span>
+            <span class="crest-heart">♥</span>
+            <span>🌷</span>
+          </div>
+          <p class="letter-greeting" id="letter-greeting">Dear Chloe,</p>
+          <div class="letter-paragraphs" id="letter-paragraphs">
+            <p>Every time I look back on how we started, I feel so lucky that our paths crossed. Meeting you there felt effortless in a way I did not expect, my favorite memory with you our Bahay bahayan together haha. Being with you in those quiet, unhurried moments showed me how warm and peaceful life feels when you are beside me.</p>
+            <p>Even when distance sits between us, you have never felt far from my heart. Our late-night video calls, our games, and our movie nights have become the parts of my week that I look forward to the most. You make ordinary nights feel special just by being yourself, and hearing you laugh on the other end of a call can turn my entire day around.</p>
+            <p>I made this little app because I did not want my feelings for you to stay casual or half-spoken. You deserve someone who shows up with genuine care, patience, and clear intentions. I want to court you properly, cherish your pace, and keep putting real effort into making you feel valued, safe, and chosen. I would love to do this IRL too! hehe humanda ka</p>
+            <p>No matter how busy life gets or how many miles are between us on any given day, please remember my first promise to you: I will never, ever leave. Thank you for being you, Chloe, and for letting me share all these moments with you. I love you so much my love, baby, adi, dear, asawa, mahal, jusko lahat lahat na.</p>
+          </div>
+          <div class="letter-signoff-block">
+            <p class="letter-closing" id="letter-closing">Always yours,</p>
+            <p class="letter-signature" id="letter-signature">Damiann</p>
+          </div>
+        </article>
+
+        <div class="scene-actions">
+          <button type="button" class="btn btn-ghost" id="back-to-horror-btn">← Back</button>
+          <button type="button" class="btn btn-primary" id="to-question-btn">
+            <span>Continue to my question ♥</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 8: THE BIG QUESTION -->
+    <section class="scene" id="scene-question" data-scene="8" aria-labelledby="question-heading" hidden>
+      <div class="scene-inner question-card">
+        <!-- Cute Reactive Bunny Mascot -->
+        <div class="mascot-wrap" id="mascot" data-mood="hopeful" aria-hidden="true">
+          <svg viewBox="0 0 180 170" class="mascot-svg" xmlns="http://www.w3.org/2000/svg">
+            <g class="ear ear-left">
+              <ellipse cx="64" cy="46" rx="14" ry="34" transform="rotate(-12 64 46)" fill="#FFFDFB" stroke="#7A4458" stroke-width="3" />
+              <ellipse cx="64" cy="48" rx="7" ry="22" transform="rotate(-12 64 48)" fill="#F9C5D1" />
+            </g>
+            <g class="ear ear-right">
+              <ellipse cx="116" cy="46" rx="14" ry="34" transform="rotate(12 116 46)" fill="#FFFDFB" stroke="#7A4458" stroke-width="3" />
+              <ellipse cx="116" cy="48" rx="7" ry="22" transform="rotate(12 116 48)" fill="#F9C5D1" />
+            </g>
+            <ellipse cx="90" cy="138" rx="40" ry="28" fill="#FFFDFB" stroke="#7A4458" stroke-width="3" />
+            <ellipse cx="90" cy="95" rx="46" ry="39" fill="#FFFDFB" stroke="#7A4458" stroke-width="3" />
+            <ellipse cx="58" cy="103" rx="9" ry="5.5" fill="#F8A8BC" opacity="0.7" />
+            <ellipse cx="122" cy="103" rx="9" ry="5.5" fill="#F8A8BC" opacity="0.7" />
+
+            <g class="face face-hopeful">
+              <circle cx="72" cy="91" r="5.5" fill="#4A2535" />
+              <circle cx="74" cy="89" r="2" fill="white" />
+              <circle cx="108" cy="91" r="5.5" fill="#4A2535" />
+              <circle cx="110" cy="89" r="2" fill="white" />
+              <path d="M84 102 Q90 108 96 102" stroke="#4A2535" stroke-width="2.6" stroke-linecap="round" fill="none" />
+            </g>
+            <g class="face face-excited">
+              <path d="M66 93 Q72 84 78 93" stroke="#4A2535" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M102 93 Q108 84 114 93" stroke="#4A2535" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M82 101 Q90 112 98 101" stroke="#E86A8C" stroke-width="3" stroke-linecap="round" fill="#FFD1DC" />
+            </g>
+            <g class="face face-pleading">
+              <circle cx="72" cy="92" r="6.5" fill="#4A2535" />
+              <circle cx="74" cy="89.5" r="2.6" fill="white" />
+              <circle cx="70" cy="94" r="1.3" fill="white" />
+              <circle cx="108" cy="92" r="6.5" fill="#4A2535" />
+              <circle cx="110" cy="89.5" r="2.6" fill="white" />
+              <circle cx="106" cy="94" r="1.3" fill="white" />
+              <path d="M85 106 Q90 101 95 106" stroke="#4A2535" stroke-width="2.6" stroke-linecap="round" fill="none" />
+            </g>
+            <ellipse cx="90" cy="97" rx="3.2" ry="2.2" fill="#E87C99" />
+            <g class="held-tulip">
+              <path d="M120 144 Q124 128 134 114" stroke="#6AA87B" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M126 130 Q138 128 138 120" stroke="#6AA87B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              <path d="M134 116 C125 113 124 101 131 97 C133 102 135 102 137 96 C144 100 145 112 134 116 Z" fill="#F06D92" stroke="#B8456A" stroke-width="1.8" />
+            </g>
+            <ellipse cx="70" cy="134" rx="10" ry="7" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.5" />
+            <ellipse cx="112" cy="134" rx="10" ry="7" fill="#FFFDFB" stroke="#7A4458" stroke-width="2.5" />
+          </svg>
+          <span class="mascot-bubble" id="mascot-bubble">holding my breath... 🌷</span>
+        </div>
+
+        <p class="eyebrow">The Question</p>
+        <p class="question-lead" id="question-lead">
+          Every moment with you, from Festival Mall and Leaf Residences to all our late-night calls, games, and movies, has only made me surer. I want to show up for you sincerely, gently, and intentionally.
+        </p>
+        <h2 class="big-question" id="question-heading">
+          <span id="question-her-name">Chloe</span>, <span id="question-text">may I officially court you?</span>
+        </h2>
+
+        <div class="choice-arena" id="choice-arena">
+          <button type="button" class="btn btn-yes" id="yes-btn">
+            <span class="btn-heart" aria-hidden="true">♥</span>
+            <span id="yes-btn-text">Yes, you may!</span>
+          </button>
+          <button type="button" class="btn btn-no" id="no-btn">
+            <span id="no-btn-text">Hmm, no?</span>
+          </button>
+        </div>
+
+        <p class="playful-caption" id="playful-caption" aria-live="polite"></p>
+
+        <button type="button" class="gentle-link" id="gentle-option-btn">
+          Need a little time to think? That's okay too 🤍
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 9: CELEBRATION & OFFICIAL COURTSHIP PASS -->
+    <section class="scene" id="scene-celebrate" data-scene="9" aria-labelledby="celebration-title" hidden>
+      <div class="scene-inner celebration-card">
+        <div class="celebrate-badge" aria-hidden="true">🌾 ♥ 🎮</div>
+        <p class="eyebrow">She said yes!</p>
+        <h2 class="display-title celebrate-title" id="celebration-title">
+          Lets play stardew valley na!
+        </h2>
+
+        <!-- Optional Spotify Song Link -->
+        <a
+          id="spotify-link-btn"
+          class="spotify-pill"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          🎵 Listen to Our Song on Spotify ↗
+        </a>
+
+        <!-- Official Courtship Pass (shown immediately) -->
+        <div class="ticket-wrap" id="ticket-wrap">
+          <div class="ticket" id="date-ticket">
+            <div class="ticket-top">
+              <span class="ticket-badge">OFFICIAL COURTSHIP PASS</span>
+              <span class="ticket-stamp" id="ticket-date-stamp">ISSUED TODAY</span>
+            </div>
+            <div class="ticket-body">
+              <p class="ticket-names">
+                <span id="ticket-her">Chloe</span>
+                <span class="ticket-amp">&amp;</span>
+                <span id="ticket-you">Damiann</span>
+              </p>
+              <p class="ticket-choice" id="ticket-choice-label">🌾 Lets play stardew valley na!</p>
+              <p class="ticket-note">Admit Two • Genuine effort, lots of smiles &amp; zero rush</p>
+            </div>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <div class="ticket-footer">
+              <button type="button" class="btn btn-primary btn-sm" id="share-answer-btn">
+                💌 Share Reply
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="download-ticket-btn">
+                🎟️ Save Ticket PNG
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-answer-btn">
+                📋 Copy Text
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="replay-confetti-btn">
+                ✨ More confetti!
+              </button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="scene-actions center-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="replay-story-btn">
+            ↺ Replay from the envelope
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Persistent Collapsible Spotify Mini-Player Dock -->
+  <aside
+    class="spotify-dock"
+    id="spotify-dock"
+    aria-label="Our song on Spotify"
+    aria-hidden="true"
+  >
+    <div class="spotify-dock-inner">
+      <div class="spotify-dock-bar">
+        <span class="spotify-dock-label" id="spotify-dock-title">🎵 Kahit Maputi Na Ang Buhok Ko by Rey Valera</span>
+        <button
+          type="button"
+          class="spotify-dock-hide"
+          id="spotify-dock-hide-btn"
+          aria-label="Minimize Spotify player while keeping music playing"
+        >
+          Hide ▾
+        </button>
+      </div>
+      <iframe
+        id="spotify-embed-frame"
+        class="spotify-embed-frame"
+        title="Spotify player for our song"
+        width="100%"
+        height="80"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </aside>
+
+  <!-- Respectful "Need Time to Think" Modal -->
+  <div class="modal-backdrop" id="gentle-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gentle-modal-title">
+    <div class="modal-card">
+      <div class="modal-emoji" aria-hidden="true">🌷</div>
+      <h3 class="section-title modal-title" id="gentle-modal-title">Take all the time you need 🤍</h3>
+      <p class="subtitle modal-body" id="gentle-modal-message">
+        No rush and no pressure at all. My intentions are genuine, and I'm more than happy to wait while you think about it.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="copy-gentle-btn">
+          💌 Copy sweet reply
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-gentle-btn">
+          Go back
+        </button>
+      </div>
+      <p class="copy-feedback" id="gentle-copy-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Tap-to-Zoom Photo Lightbox Modal -->
+  <div
+    class="lightbox-backdrop"
+    id="photo-lightbox"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox-dialog">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightbox-close-btn"
+        aria-label="Close photo preview"
+      >
+        ✕
+      </button>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          class="lightbox-nav lightbox-prev"
+          id="lightbox-prev-btn"
+          aria-label="Previous photo"
+          hidden
+        >
+          ‹
+        </button>
+
+        <figure class="lightbox-figure">
+          <div class="lightbox-photo-wrap">
+            <img id="lightbox-img" class="lightbox-img" alt="" />
+          </div>
+          <figcaption class="lightbox-meta">
+            <span class="lightbox-caption" id="lightbox-caption"></span>
+            <span class="lightbox-counter" id="lightbox-counter"></span>
+          </figcaption>
+        </figure>
+
+        <button
+          type="button"
+          class="lightbox-nav lightbox-next"
+          id="lightbox-next-btn"
+          aria-label="Next photo"
+          hidden
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+Drop your MP3 file here and name it:
+- our-song.mp3
+
+Song configured in config.js:
+"Kahit Maputi Na Ang Buhok Ko" — Rey Valera
+
+How it works:
+- If `our-song.mp3` is placed here, it softly fades in the moment Chloe taps the heart seal to open the love letter, and the spinning vinyl player in the top bar controls Play/Pause.
+- If you don't add an MP3 file, the app still works seamlessly—Chloe gets gentle built-in music-box chimes AND a Spotify player drawer + link right in the top bar!

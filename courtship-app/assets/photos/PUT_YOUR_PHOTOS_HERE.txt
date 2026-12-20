@@ -1,0 +1,72 @@
+DROP YOUR PHOTOS IN THIS FOLDER (`assets/photos/`)!
+You can keep your 8 photos as-is, or add 9, 10, 20, or unlimited photos anytime.
+
+================================================================
+1. PHOTOS CURRENTLY LINKED IN `config.js` (EXACT CASING!)
+================================================================
+Main 4 Polaroid memories (`polaroids`):
+- P1.jpg  (capital P!)  : Festival Mall
+- P2.jpg  (capital P!)  : Leaf Residences
+- p3.jpg  (lowercase p) : Late-Night Video Calls
+- p4.jpg  (lowercase p) : Games & Movie Nights
+
+"More little moments" filmstrip (`extraPhotos`, with tap-to-zoom):
+- p5.jpg  : "My favorite smile in the whole world"
+- p6.jpg  : "Always so grateful it is you"
+- p7.jpg  : "Little moments I keep close to heart"
+- p8.jpg  : "Here is to a hundred more memories"
+
+(Skip or remove any photo and nothing breaks: main Polaroids show a cute pastel
+illustration, and missing `extraPhotos` stay cleanly hidden.)
+
+================================================================
+2. HOW TO ADD EVEN MORE PHOTOS (Pick any of these 3 easy ways!)
+================================================================
+
+WAY A - QUICK EXTRA SNAPSHOTS STRIP (`extraPhotos` in config.js)
+*Fastest way to add lots of extra photos (9, 10, 20+!)*
+1. Drop your new photos in this folder named:
+   p9.jpg, p10.jpg, p11.jpg (or extra-1.jpg, extra-2.jpg ...)
+2. Open `config.js` (in the main `courtship-app` folder), find `extraPhotos: [`,
+   add a comma after the last item, and paste one line per photo:
+   { src: "assets/photos/p9.jpg", caption: "Cute selfie", date: "Favorite" },
+   { src: "assets/photos/p10.jpg", caption: "Our silly screenshot" }
+   - `caption` and `date` are optional (even `"assets/photos/p11.jpg"` works).
+   - Shows in the "More little moments" scrollable mini-Polaroid strip with tap-to-zoom!
+
+WAY B - MULTIPLE PHOTOS ON ONE POLAROID (`photos: [...]` in config.js)
+*Great for 2 to 5 photos from the same memory (e.g., extra Festival Mall pics)*
+1. Drop the extra photos here, for example:
+   P1.jpg, memory-1b.jpg, memory-1c.jpg
+2. In `config.js`, add a `photos` list inside that Polaroid card:
+   photos: ["assets/photos/P1.jpg", "assets/photos/memory-1b.jpg", "assets/photos/memory-1c.jpg"],
+   - Small < / > arrows and dots appear on the photo frame so Chloe can browse them
+     without flipping the card, plus a zoom icon in the corner!
+
+WAY C - ADD A 5TH, 6TH, 10TH+ POLAROID CARD (`polaroids: [...]` in config.js)
+*Full flipping Polaroid cards with their own back-of-card note*
+1. Drop memory-5.jpg, memory-6.jpg, etc. in this folder.
+2. In `config.js`, scroll to the bottom of `polaroids: [ ... ]` and uncomment/copy
+   the `Memory 05` block (remember the comma `,` after the previous `}`):
+   {
+     photo: "assets/photos/memory-5.jpg",
+     fallbackIcon: "sunset", // coffee | tulip | cloud | moon | sunset | hearts | stars
+     date: "Memory 05",
+     caption: "Another favorite day",
+     title: "Still smiling about this",
+     message: "Write your sweet memory note here!",
+     signoff: "can't wait for more"
+   }
+   - When you have >4 Polaroids, a neat Swipe / Grid view toggle appears automatically!
+
+================================================================
+3. QUICK TIPS & PREVIEW / HOSTING
+================================================================
+- Formats: .jpg, .jpeg, .png, and .webp all work. If you use .png or .webp,
+  change the extension in `config.js` to match (e.g., "assets/photos/p9.png").
+- IMPORTANT FOR NETLIFY: Web servers are case-sensitive (`P1.jpg` != `p1.jpg`).
+  Keep new filenames simple (lowercase, no spaces) and match the exact spelling
+  and capitalization in `config.js`.
+- Preview anytime: Double-click `index.html` and refresh the browser tab.
+- Share on Chloe's phone: Drag and drop the ENTIRE `courtship-app` folder onto
+  https://app.netlify.com/drop for a free private HTTPS link!
